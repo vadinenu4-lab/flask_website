@@ -1,0 +1,45 @@
+
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="one">
+    <div class="two">
+        <h1>Side Bar</h1>
+        <ul>
+            <li class="active">{{username}}</li>
+            <li class="active">
+                <a href="{{url_for('profile')}}">Profile</a>
+            </li>
+            <li>
+                <a href="{{url_for('logout')}}">Log out</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="content" align="center">
+        <div class="topbar">
+            <h2>Welcome!! {{username}}!!</h2>
+            <a href="#">add new blogs</a>
+        </div>
+
+        <br><br>
+
+        <div class="contentbar" style="width:600px">
+            <form method="post" action="{{url_for('updatepost', id=account.index)}}">
+
+                <input type="text"
+                       value="{{account.title}}"
+                       name="title">
+
+                <br><br>
+                <textarea name="blogcontent">{{account.blogcontent}}</textarea>
+
+                <br><br>
+                <input type="submit" value="Update">
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

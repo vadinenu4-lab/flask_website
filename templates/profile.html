@@ -1,0 +1,59 @@
+
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row align-items-start">
+
+            <!-- Sidebar -->
+            <div class="col-md-3" style="margin-top: 100px;">
+                <h3>Profile Bar</h3>
+                <h5>{{ name }}</h5>
+
+                <a href="/profile" class="d-block mb-2">Profile</a>
+                <a href="/logout" class="d-block">Log out</a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 text-center" style="margin-top: 100px;">
+
+                <h2>Welcome!! {{ name }}</h2>
+                <a href="/addblog">Add New Blog</a>
+                {% for message in get_flashed_messages() %}
+                    {{ message }}
+                {% endfor %}
+                <div class="mt-5">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Number</th>
+                                <th>Title</th>
+                                <th>Blogcontent</th>
+                                <th>Edit/Delete</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for blog in blogs %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ blog.title }}</td>
+                                <td>{{ blog.blogcontent }}</td>
+                                <td>
+                                    <a href="{{ url_for('editpost', id=blog.index) }}">Edit</a>
+                                    <a href="{{ url_for('deletepost', id=blog.index) }}">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
